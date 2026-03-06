@@ -1,0 +1,224 @@
+/*
+ * DESIGN SYSTEM — CULTURISMO DE ÉLITE
+ * Movimiento: Brutalism Web Design / Cartelismo Industrial
+ * Paleta: Negro puro #000000 | Amarillo eléctrico #FFFF00 | Blanco #FFFFFF
+ * Tipografía: Oswald (display) + Barlow Condensed (body)
+ * Principio: Crudeza sin disculpas. Sin degradados. Sin sombras suaves. Solo hierro.
+ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --radius: 0px;
+  --background: oklch(0 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.08 0 0);
+  --card-foreground: oklch(1 0 0);
+  --popover: oklch(0.08 0 0);
+  --popover-foreground: oklch(1 0 0);
+  --primary: oklch(0.97 0.21 109.77);
+  --primary-foreground: oklch(0 0 0);
+  --secondary: oklch(0.12 0 0);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.15 0 0);
+  --muted-foreground: oklch(0.65 0 0);
+  --accent: oklch(0.97 0.21 109.77);
+  --accent-foreground: oklch(0 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.97 0.21 109.77);
+  --input: oklch(0.2 0 0);
+  --ring: oklch(0.97 0.21 109.77);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 0.95;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 768px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container {
+      max-width: 1400px;
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
+  }
+
+  /* === BRUTALIST COMPONENTS === */
+
+  .brut-btn {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 1rem 2.5rem;
+    border: 4px solid #FFFF00;
+    background: #FFFF00;
+    color: #000000;
+    display: inline-block;
+    transition: background 0.1s, color 0.1s;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .brut-btn:hover {
+    background: #000000;
+    color: #FFFF00;
+  }
+
+  .brut-btn-outline {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 1rem 2.5rem;
+    border: 4px solid #FFFF00;
+    background: transparent;
+    color: #FFFF00;
+    display: inline-block;
+    transition: background 0.1s, color 0.1s;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .brut-btn-outline:hover {
+    background: #FFFF00;
+    color: #000000;
+  }
+
+  .brut-section-number {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: clamp(6rem, 15vw, 14rem);
+    color: rgba(255, 255, 0, 0.06);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    position: absolute;
+    top: -1rem;
+    right: -1rem;
+    letter-spacing: -0.05em;
+  }
+
+  .brut-border {
+    border: 4px solid #FFFF00;
+  }
+
+  .brut-border-top {
+    border-top: 4px solid #FFFF00;
+  }
+
+  .brut-border-bottom {
+    border-bottom: 4px solid #FFFF00;
+  }
+
+  .brut-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: #FFFF00;
+  }
+
+  /* === SCROLL REVEAL ANIMATION === */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
